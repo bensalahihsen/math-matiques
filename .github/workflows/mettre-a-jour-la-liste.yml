@@ -1,0 +1,28 @@
+name: Mettre à jour la liste des documents
+
+on:
+  push:
+    paths:
+      - "documents/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Créer documents.js
+        run: python generer_liste.py
+      - name: Enregistrer la liste si elle a changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add documents.js
+          git diff --cached --quiet || git commit -m "Mise à jour de la liste des documents"
+          git push
