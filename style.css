@@ -1,0 +1,147 @@
+/* Feuille de style unique. Palette : bleu marine et rouge. */
+:root {
+  --marine: #1b2f6b;
+  --marine-fonce: #142354;
+  --rouge: #c8102e;
+  --fond: #f4f6fb;
+  --carte: #ffffff;
+  --texte: #1a2233;
+  --discret: #5a6577;
+  --trait: #d8deea;
+  --bleu-clair: #e8edfa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+a { color: var(--marine); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--rouge); outline-offset: 2px; }
+
+.saut {
+  position: absolute; left: 8px; top: -60px; z-index: 10;
+  background: var(--rouge); color: #fff; padding: 8px 14px; border-radius: 6px;
+}
+.saut:focus { top: 8px; }
+
+/* ---------- En-tête ---------- */
+.entete { background: var(--marine); color: #fff; border-bottom: 4px solid var(--rouge); }
+.entete-in {
+  max-width: 1000px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.marque {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px;
+  background: var(--rouge); color: #fff; font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem; font-weight: 700; line-height: 1;
+}
+.titre-site { margin: 0; flex: 1; min-width: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.titre-site a { color: #fff; text-decoration: none; }
+.titre-site span { display: block; font-weight: 400; font-size: .9rem; opacity: .85; }
+.lien-apropos {
+  color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,.5); font-size: .95rem;
+}
+.lien-apropos:hover, .lien-apropos[aria-current] { background: rgba(255,255,255,.15); }
+
+/* ---------- Contenu ---------- */
+.principal { width: 100%; max-width: 1000px; margin: 0 auto; padding: 24px 20px 48px; flex: 1; }
+
+.fil-ariane { font-size: .92rem; color: var(--discret); margin-bottom: 8px; }
+.fil-ariane a { color: var(--marine); }
+.fil-ariane .sep { margin: 0 8px; }
+
+.intro h2 { margin: 8px 0 4px; font-size: 1.7rem; color: var(--marine); text-wrap: balance; }
+.intro p { margin: 0 0 20px; color: var(--discret); }
+
+/* ---------- Cartes ---------- */
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.carte {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  min-height: 96px; padding: 16px 18px;
+  background: var(--carte); border: 1px solid var(--trait); border-left: 5px solid var(--marine);
+  border-radius: 8px; text-decoration: none; color: var(--texte);
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.carte:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(27,47,107,.15); border-left-color: var(--rouge); }
+.carte-titre { font-weight: 700; font-size: 1.1rem; color: var(--marine); }
+.carte-note { font-size: .9rem; color: var(--discret); }
+
+/* ---------- Onglets Cours / Exercices ---------- */
+.onglets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.onglets a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex: 1 1 140px; min-height: 64px; padding: 8px 14px;
+  background: var(--carte); border: 1px solid var(--trait); border-radius: 8px;
+  text-decoration: none; color: var(--texte); text-align: center;
+}
+.onglets a strong { font-size: 1.2rem; color: var(--marine); line-height: 1.2; }
+.onglets a span { font-size: .85rem; color: var(--discret); }
+.onglets a:hover { background: var(--bleu-clair); }
+.onglets a[aria-current="page"] { background: var(--marine); border-color: var(--marine); }
+.onglets a[aria-current="page"] strong, .onglets a[aria-current="page"] span { color: #fff; }
+
+/* ---------- Liste de documents ---------- */
+.docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.doc {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: var(--carte); border: 1px solid var(--trait); border-radius: 8px; padding: 12px 16px;
+}
+.doc-type {
+  flex: 0 0 auto; min-width: 52px; text-align: center; padding: 6px 8px; border-radius: 6px;
+  background: var(--bleu-clair); color: var(--marine); font-size: .8rem; font-weight: 700; letter-spacing: .04em;
+}
+.doc-nom { flex: 1 1 220px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.doc-nom small { display: block; font-weight: 400; color: var(--discret); font-size: .85rem; }
+.doc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600;
+  font-size: .95rem; background: var(--marine); color: #fff; border: 2px solid var(--marine);
+}
+.btn:hover { background: var(--marine-fonce); border-color: var(--marine-fonce); }
+.btn-sec { background: transparent; color: var(--marine); }
+.btn-sec:hover { background: var(--bleu-clair); color: var(--marine); }
+
+.dossier { width: 100%; height: 70vh; min-height: 420px; border: 1px solid var(--trait); border-radius: 8px; background: #fff; }
+.hors-cadre { margin: 10px 0 0; font-size: .95rem; }
+
+.vide {
+  background: var(--carte); border: 2px dashed var(--trait); border-radius: 8px;
+  padding: 36px 20px; text-align: center; color: var(--discret);
+}
+.vide h3 { margin: 0 0 6px; color: var(--marine); }
+.vide p { margin: 0; }
+
+/* ---------- Page « À propos » ---------- */
+.texte { max-width: 760px; }
+.texte h1 { color: var(--marine); font-size: 1.9rem; margin: 8px 0 16px; }
+.texte h2 { color: var(--marine); font-size: 1.25rem; margin: 28px 0 6px; }
+.bouton {
+  display: inline-block; margin-top: 12px; padding: 10px 18px; border-radius: 8px;
+  background: var(--marine); color: #fff; text-decoration: none; font-weight: 600;
+}
+.bouton:hover { background: var(--marine-fonce); }
+
+.pied { text-align: center; padding: 16px; font-size: .9rem; color: var(--discret); border-top: 1px solid var(--trait); }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .entete-in { padding: 10px 16px; }
+  .principal { padding: 20px 16px 40px; }
+  .dossier { height: 65vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte { transition: none; }
+  .carte:hover { transform: none; }
+}
