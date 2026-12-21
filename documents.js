@@ -83,12 +83,6 @@ const DOCUMENTS = {
     "type": "pdf"
    },
    {
-    "nom": "Correction TEST A (évaluation formative)",
-    "fichier": "documents/unite-9/exercices/Correction TEST A (évaluation formative).pdf",
-    "taille": 1453245,
-    "type": "pdf"
-   },
-   {
     "nom": "correction TEST B",
     "fichier": "documents/unite-9/exercices/correction TEST B.pdf",
     "taille": 161330,
