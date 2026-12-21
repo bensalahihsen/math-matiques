@@ -27,7 +27,9 @@ def cle_tri(nom):
 def nom_affiche(fichier):
     """Nom lisible : retire l'extension, le numéro d'ordre du début et les _."""
     base = os.path.splitext(fichier)[0]
-    propre = re.sub(r"^\s*\d+\s*[-–._)]\s*", "", base).replace("_", " ").strip()
+    # Retire un numéro d'ordre suivi de « - », « _ », « ) » ou « . » (« 1 - Intro », « 2. Intro »),
+    # mais garde « 9.1 La réduction » tel quel.
+    propre = re.sub(r"^\s*\d+\s*[-–_)]\s*|^\s*\d+\.\s+", "", base).replace("_", " ").strip()
     return propre or base
 
 
