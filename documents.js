@@ -25,6 +25,12 @@ const DOCUMENTS = {
     "fichier": "documents/unite-9/cours/9.4 Le passage d’un mode de représentation à un autre.pdf",
     "taille": 252586,
     "type": "pdf"
+   },
+   {
+    "nom": "déterminer la règle d'une suite",
+    "fichier": "documents/unite-9/cours/déterminer la règle d'une suite.png",
+    "taille": 1494211,
+    "type": "png"
    }
   ],
   "exercices": [
@@ -140,6 +146,132 @@ const DOCUMENTS = {
     "nom": "évaluation formative test B",
     "fichier": "documents/unite-9/exercices/évaluation formative_test B.pdf",
     "taille": 49661,
+    "type": "pdf"
+   }
+  ]
+ },
+ "10": {
+  "cours": [
+   {
+    "nom": "10.1 L'aire du rectangle, du carré et du parallélogramme",
+    "fichier": "documents/unite-10/cours/10.1 L'aire du rectangle, du carré et du parallélogramme.pdf",
+    "taille": 984029,
+    "type": "pdf"
+   },
+   {
+    "nom": "10.2 L'aire du triangle, du losange et du trapèze",
+    "fichier": "documents/unite-10/cours/10.2 L'aire du triangle, du losange et du trapèze.pdf",
+    "taille": 1336307,
+    "type": "pdf"
+   },
+   {
+    "nom": "10.3 La racine carrée et la résolution d'équations",
+    "fichier": "documents/unite-10/cours/10.3 La racine carrée et la résolution d'équations.pdf",
+    "taille": 303623,
+    "type": "pdf"
+   },
+   {
+    "nom": "forme",
+    "fichier": "documents/unite-10/cours/forme.PNG",
+    "taille": 1689388,
+    "type": "png"
+   },
+   {
+    "nom": "Initiation à l'unité 10",
+    "fichier": "documents/unite-10/cours/Initiation à l'unité 10.pdf",
+    "taille": 161393,
+    "type": "pdf"
+   }
+  ],
+  "exercices": [
+   {
+    "nom": "Consolidation10-3 corrige VF",
+    "fichier": "documents/unite-10/exercices/Consolidation10-3_corrige_VF.pdf",
+    "taille": 60370,
+    "type": "pdf"
+   },
+   {
+    "nom": "Consolidation 10 2",
+    "fichier": "documents/unite-10/exercices/Consolidation_10_2.pdf",
+    "taille": 252282,
+    "type": "pdf"
+   },
+   {
+    "nom": "Consolidation 10 3",
+    "fichier": "documents/unite-10/exercices/Consolidation_10_3.pdf",
+    "taille": 245081,
+    "type": "pdf"
+   },
+   {
+    "nom": "Consolidation 10 4",
+    "fichier": "documents/unite-10/exercices/Consolidation_10_4.pdf",
+    "taille": 261261,
+    "type": "pdf"
+   },
+   {
+    "nom": "Correction de l'exercice 4 page 57 (Synthèse) (Panoramath B)",
+    "fichier": "documents/unite-10/exercices/Correction de l'exercice 4 page 57 (Synthèse) (Panoramath B).pdf",
+    "taille": 484409,
+    "type": "pdf"
+   },
+   {
+    "nom": "Correction de la fiche soutien10.1",
+    "fichier": "documents/unite-10/exercices/Correction de la fiche soutien10.1.pdf",
+    "taille": 215480,
+    "type": "pdf"
+   },
+   {
+    "nom": "Correction des exercices 5 et 9 (Synthèse) pages 58 et 60 (Panoramath B)",
+    "fichier": "documents/unite-10/exercices/Correction des exercices 5 et 9 (Synthèse) pages 58 et 60 (Panoramath B).pdf",
+    "taille": 246507,
+    "type": "pdf"
+   },
+   {
+    "nom": "Correction des exercices (Unité 10.3) 9, 11 et 13 pages 46 et 47 (Panoramath B)",
+    "fichier": "documents/unite-10/exercices/Correction des exercices (Unité 10.3) 9, 11 et 13 pages 46 et 47 (Panoramath B).pdf",
+    "taille": 406036,
+    "type": "pdf"
+   },
+   {
+    "nom": "correction consolidation 10 4",
+    "fichier": "documents/unite-10/exercices/correction_consolidation_10_4.pdf",
+    "taille": 247388,
+    "type": "pdf"
+   },
+   {
+    "nom": "Corrigé détaillé  Série d'exercices sur les aires",
+    "fichier": "documents/unite-10/exercices/Corrigé détaillé  Série d'exercices sur les aires.pdf",
+    "taille": 74716,
+    "type": "pdf"
+   },
+   {
+    "nom": "Corrigé détaillé  Évaluation surDes formules d’aire à l’algèbre",
+    "fichier": "documents/unite-10/exercices/Corrigé détaillé  Évaluation surDes formules d’aire à l’algèbre.pdf",
+    "taille": 82552,
+    "type": "pdf"
+   },
+   {
+    "nom": "soutien10.1",
+    "fichier": "documents/unite-10/exercices/soutien10.1.pdf",
+    "taille": 80704,
+    "type": "pdf"
+   },
+   {
+    "nom": "Série dexercices  Des formules d'aires à l'algèbre",
+    "fichier": "documents/unite-10/exercices/Série dexercices  Des formules d'aires à l'algèbre.pdf",
+    "taille": 91640,
+    "type": "pdf"
+   },
+   {
+    "nom": "tableau de conversion des aires",
+    "fichier": "documents/unite-10/exercices/tableau de conversion des aires.jfif",
+    "taille": 695365,
+    "type": "jfif"
+   },
+   {
+    "nom": "Évaluation de mathématiques  Des formules d’aire à l’algèbre",
+    "fichier": "documents/unite-10/exercices/Évaluation de mathématiques  Des formules d’aire à l’algèbre.pdf",
+    "taille": 98010,
     "type": "pdf"
    }
   ]
