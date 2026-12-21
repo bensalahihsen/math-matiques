@@ -83,12 +83,6 @@ const DOCUMENTS = {
     "type": "pdf"
    },
    {
-    "nom": "correction TEST B",
-    "fichier": "documents/unite-9/exercices/correction TEST B.pdf",
-    "taille": 161330,
-    "type": "pdf"
-   },
-   {
     "nom": "exercices supplémentaires - réduction d'expressions algébriques",
     "fichier": "documents/unite-9/exercices/exercices supplémentaires - réduction d'expressions algébriques.pdf",
     "taille": 275723,
@@ -128,18 +122,6 @@ const DOCUMENTS = {
     "nom": "soutien9.1",
     "fichier": "documents/unite-9/exercices/soutien9.1.pdf",
     "taille": 96455,
-    "type": "pdf"
-   },
-   {
-    "nom": "évaluation formative   test A",
-    "fichier": "documents/unite-9/exercices/évaluation formative _ test A.pdf",
-    "taille": 86557,
-    "type": "pdf"
-   },
-   {
-    "nom": "évaluation formative test B",
-    "fichier": "documents/unite-9/exercices/évaluation formative_test B.pdf",
-    "taille": 49661,
     "type": "pdf"
    }
   ]
