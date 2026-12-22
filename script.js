@@ -3,9 +3,20 @@
 const TITRE_SITE = "Mathématiques – 2e année · Ihsèn Ben Salah";
 
 const PARTIES = [
-  { cle: "cours",     nom: "Cours",     detail: "Leçons et notes de cours" },
-  { cle: "exercices", nom: "Exercices", detail: "Séries d'exercices" }
+  { cle: "cours",       nom: "Cours",       detail: "Leçons et notes de cours" },
+  { cle: "exercices",   nom: "Exercices",   detail: "Séries d'exercices" },
+  { cle: "evaluations", nom: "Évaluations", detail: "Formatives et sommative" },
+  { cle: "corriges",    nom: "Corrigés",    detail: "Solutions détaillées" }
 ];
+
+// Titres des sous-dossiers (documents/unite-N/<partie>/<sous-dossier>/).
+// Un sous-dossier qui n'est pas dans cette liste prend son nom de dossier comme titre.
+const GROUPES = {
+  formatives: "Évaluations formatives",
+  sommative: "Évaluation sommative",
+  exercices: "Exercices",
+  evaluations: "Évaluations"
+};
 
 const app = document.getElementById("app");
 const filAriane = document.getElementById("fil-ariane");
@@ -20,8 +31,6 @@ function niveauxActifs() {
   return NIVEAUX.filter(function (n) { return n.actif; });
 }
 
-// Accepte le lien complet d'un dossier Drive ou seulement son identifiant.
-// Renvoie l'identifiant, ou "" si la valeur est vide ou invalide.
 function idDrive(valeur) {
   if (typeof valeur !== "string") { return ""; }
   var v = valeur.trim();
@@ -30,7 +39,6 @@ function idDrive(valeur) {
   return /^[A-Za-z0-9_-]{10,}$/.test(v) ? v : "";
 }
 
-// Documents déposés dans le dossier documents/ (liste créée dans documents.js).
 function docsDe(unite, cle) {
   var d = typeof DOCUMENTS !== "undefined" ? DOCUMENTS[String(unite.numero)] : null;
   return (d && d[cle]) || [];
@@ -46,7 +54,26 @@ function lienFichier(chemin) {
   return encodeURI(chemin).replace(/#/g, "%23").replace(/\?/g, "%3F");
 }
 
+function titreGroupe(g) {
+  if (GROUPES[g]) { return GROUPES[g]; }
+  var t = g.replace(/[-_]+/g, " ").trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+// Affiche les documents d'une partie, avec un titre par sous-dossier s'il y en a.
 function listeDocs(docs) {
+  var ordre = [], parGroupe = {};
+  docs.forEach(function (d) {
+    var g = d.groupe || "";
+    if (!parGroupe[g]) { parGroupe[g] = []; ordre.push(g); }
+    parGroupe[g].push(d);
+  });
+  return ordre.map(function (g) {
+    return (g ? '<h3 class="groupe-titre">' + esc(titreGroupe(g)) + "</h3>" : "") + listeSimple(parGroupe[g]);
+  }).join("");
+}
+
+function listeSimple(docs) {
   return '<ul class="docs">' + docs.map(function (d) {
     var href = lienFichier(d.fichier);
     return '<li class="doc">' +
@@ -59,7 +86,6 @@ function listeDocs(docs) {
   }).join("") + "</ul>";
 }
 
-// L'adresse d'une unité utilise son numéro : #s2/u10 pour l'unité 10.
 function lienUnite(niveau, i) { return "#" + niveau.id + "/u" + niveau.unites[i].numero; }
 
 function ariane(items) {
@@ -75,24 +101,31 @@ function vueNiveaux() {
   ariane([{ texte: "Niveaux" }]);
   document.title = TITRE_SITE;
   app.innerHTML =
-    '<div class="intro"><h2>Niveaux</h2><p>Choisir un niveau pour voir ses unités.</p></div>' +
+    '<div class="intro"><h2>Niveaux</h2><p>Choisir un niveau pour voir ses panoramas.</p></div>' +
     '<div class="grille">' +
     niveauxActifs().map(function (n) {
       return '<a class="carte" href="#' + n.id + '"><span class="carte-titre">' + esc(n.court) + '</span>' +
-        '<span class="carte-note">' + n.unites.length + " unités</span></a>";
+        '<span class="carte-note">' + n.unites.length + " panoramas</span></a>";
     }).join("") + "</div>";
 }
 
 function vueNiveau(niveau, seul) {
-  ariane(seul ? [{ texte: "Unités" }] : [{ texte: "Niveaux", href: "#" }, { texte: niveau.court }]);
+  ariane(seul ? [{ texte: "Panoramas" }] : [{ texte: "Niveaux", href: "#" }, { texte: niveau.court }]);
   document.title = TITRE_SITE;
   app.innerHTML =
     '<div class="intro"><h2>' + esc(niveau.nom) + '</h2>' +
-    "<p>Choisir une unité pour accéder au cours et aux exercices.</p></div>" +
+    "<p>Choisir un panorama pour accéder au cours, aux exercices, aux évaluations et aux corrigés.</p></div>" +
     '<div class="grille">' +
     niveau.unites.map(function (u, i) {
-      return '<a class="carte" href="' + lienUnite(niveau, i) + '"><span class="carte-titre">' + esc(u.titre) + "</span>" +
-        (u.sousTitre ? '<span class="carte-note">' + esc(u.sousTitre) + "</span>" : "") + "</a>";
+      var contenuTitre = u.image
+        ? '<img class="carte-img" src="' + esc(u.image) + '" alt="' + esc(u.titre) + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';">' +
+          '<span class="carte-titre" style="display:none;">' + esc(u.titre) + "</span>"
+        : '<span class="carte-titre">' + esc(u.titre) + "</span>";
+
+      return '<a class="carte carte-panorama" href="' + lienUnite(niveau, i) + '">' +
+        contenuTitre +
+        (u.sousTitre ? '<span class="carte-note">' + esc(u.sousTitre) + "</span>" : "") +
+        "</a>";
     }).join("") + "</div>";
 }
 
@@ -103,7 +136,7 @@ function vueUnite(niveau, index, cleActive, seul) {
   var id = idDrive(unite[partie.cle]);
 
   ariane((seul
-    ? [{ texte: "Unités", href: "#" }]
+    ? [{ texte: "Panoramas", href: "#" }]
     : [{ texte: "Niveaux", href: "#" }, { texte: niveau.court, href: "#" + niveau.id }]
   ).concat([{ texte: unite.titre }]));
   document.title = unite.titre + " – " + partie.nom + " – " + TITRE_SITE;
@@ -130,7 +163,7 @@ function vueUnite(niveau, index, cleActive, seul) {
   app.innerHTML =
     '<div class="intro"><h2>' + esc(unite.titre) + "</h2>" +
     (unite.sousTitre ? "<p>" + esc(unite.sousTitre) + "</p>" : "") + "</div>" +
-    '<nav class="onglets" aria-label="Parties de l\'unité">' + onglets + "</nav>" + contenu;
+    '<nav class="onglets" aria-label="Parties du panorama">' + onglets + "</nav>" + contenu;
 }
 
 function route() {

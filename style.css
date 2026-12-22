@@ -112,6 +112,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--rouge); outline
 .btn-sec { background: transparent; color: var(--marine); }
 .btn-sec:hover { background: var(--bleu-clair); color: var(--marine); }
 
+.groupe-titre {
+  margin: 28px 0 10px; padding-bottom: 6px; font-size: 1.1rem; color: var(--marine);
+  border-bottom: 2px solid var(--trait);
+}
+.groupe-titre:first-child { margin-top: 4px; }
+
 .dossier { width: 100%; height: 70vh; min-height: 420px; border: 1px solid var(--trait); border-radius: 8px; background: #fff; }
 .hors-cadre { margin: 10px 0 0; font-size: .95rem; }
 
@@ -133,6 +139,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--rouge); outline
 .bouton:hover { background: var(--marine-fonce); }
 
 .pied { text-align: center; padding: 16px; font-size: .9rem; color: var(--discret); border-top: 1px solid var(--trait); }
+
+/* ---------- Images Panorama dans les cartes ---------- */
+.carte-panorama {
+  padding: 14px 16px;
+}
+
+.carte-img {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  display: block;
+  margin-bottom: 6px;
+  border-radius: 6px;
+}
 
 @media (max-width: 600px) {
   body { font-size: 16px; }

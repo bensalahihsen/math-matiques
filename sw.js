@@ -1,7 +1,8 @@
 // Mode hors ligne : on essaie toujours le réseau d'abord, pour que les mises à jour
 // du site apparaissent tout de suite. Le cache ne sert que sans connexion.
 // Les documents (dossier documents/) ne sont pas mis en cache, pour ne pas remplir le téléphone.
-const CACHE_NAME = "maths-2e-v4";
+// Changer le numéro de version ci-dessous force la mise à jour du cache.
+const CACHE_NAME = "maths-2e-v6";
 const CORE = [
   "./", "index.html", "about.html", "style.css", "script.js", "data.js", "documents.js",
   "icon-192.png", "icon-512.png", "manifest.json"
