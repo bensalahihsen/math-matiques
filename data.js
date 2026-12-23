@@ -29,7 +29,7 @@ const NIVEAUX = [
           { titre: "Expression algébrique : Coefficient, variable, constante et termes | Cours facile", lien: "https://youtu.be/1V9RiQ3n2Uk" },
           { titre: "Table de valeurs : Variable indépendante et variable dépendante | Cours facile", lien: "https://youtu.be/r1-8m9eH6GI" },
           { titre: "Passer d'une table de valeurs à un graphique | Méthode étape par étape", lien: "https://youtu.be/vS3UZnh1KJc" },
-          { titre: "Table de valeurs vers le graphique : Tutoriel complet et exemples pas à pas", lien: "https://youtu.be/RUBZnNIspVY" }
+          { titre: "Table de valeurs vers le graphique : Tutoriel complet et exemples pas à pas", lien: "https://youtu.be/auZTGcRxnjA" }
         ] },
       { numero: 10, titre: "Panorama 10", image: "images/panorama10.png", sousTitre: "Des formules d’aire à l’algèbre",                      cours: "", exercices: "" },
       { numero: 11, titre: "Panorama 11", image: "images/panorama11.png", sousTitre: "Des rapports aux figures semblables",                  cours: "", exercices: "" },
