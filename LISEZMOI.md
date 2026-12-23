@@ -4,11 +4,12 @@ Site de cours et d'exercices, classés par panorama (9 à 16). Chaque document p
 
 ## Où ranger chaque document
 
-Chaque panorama a quatre parties. Voici le dossier à utiliser (exemple avec le panorama 10) :
+Chaque panorama a cinq parties. Voici le dossier à utiliser (exemple avec le panorama 10) :
 
 | Partie du site | Dossier |
 |---|---|
 | Cours | `documents/unite-10/cours/` |
+| Vidéos | pas de dossier : liens YouTube dans `data.js` (voir « Ajouter une vidéo YouTube ») |
 | Exercices | `documents/unite-10/exercices/` |
 | Évaluations formatives | `documents/unite-10/evaluations/formatives/` |
 | Évaluation sommative | `documents/unite-10/evaluations/sommative/` |
@@ -41,6 +42,22 @@ Ne pas mettre ce corrigé dans `corriges/evaluations/` avant que tous les élèv
 3. Aller dans **Settings > Pages** et choisir **Deploy from a branch**, la branche `main` et le dossier `/ (root)`.
 
 Si la liste des documents ne se met pas à jour : dans l'onglet **Actions**, ouvrir « Mettre à jour la liste des documents » puis **Run workflow**. En cas de croix rouge, vérifier **Settings > Actions > General > Workflow permissions** (choisir **Read and write permissions**).
+
+## Ajouter une vidéo YouTube
+
+1. Dans YouTube Studio, vérifier que la vidéo autorise l'intégration (« Non répertoriée » convient).
+2. Copier le lien de la vidéo (bouton **Partager**).
+3. Ouvrir `data.js` dans le dépôt, cliquer sur le crayon, puis ajouter la vidéo dans la liste `videos` du panorama :
+
+```js
+videos: [
+  { titre: "9.1 – La réduction d'une expression algébrique",
+    lien: "https://youtu.be/XXXXXXXXXXX",
+    description: "Termes semblables et réduction" },
+]
+```
+
+La description est facultative. Les vidéos s'affichent dans la partie **Vidéos** du panorama, dans l'ordre de la liste.
 
 ## Modifier les titres ou les images
 

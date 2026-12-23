@@ -4,6 +4,7 @@ const TITRE_SITE = "Mathématiques – 2e année · Ihsèn Ben Salah";
 
 const PARTIES = [
   { cle: "cours",       nom: "Cours",       detail: "Leçons et notes de cours" },
+  { cle: "videos",      nom: "Vidéos",      detail: "Explications en vidéo" },
   { cle: "exercices",   nom: "Exercices",   detail: "Séries d'exercices" },
   { cle: "evaluations", nom: "Évaluations", detail: "Formatives et sommative" },
   { cle: "corriges",    nom: "Corrigés",    detail: "Solutions détaillées" }
@@ -129,6 +130,49 @@ function vueNiveau(niveau, seul) {
     }).join("") + "</div>";
 }
 
+// ---------- Vidéos YouTube ----------
+// Accepte un lien YouTube de n'importe quel format (youtu.be, watch?v=, shorts, embed) ou l'identifiant seul.
+function idYoutube(lien) {
+  if (typeof lien !== "string") { return ""; }
+  var v = lien.trim();
+  var m = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/.exec(v);
+  if (m) { v = m[1]; }
+  return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : "";
+}
+
+// Chaque carte montre d'abord l'image de la vidéo : le lecteur ne se charge qu'au clic.
+function listeVideos(videos) {
+  var cartes = videos.map(function (v) {
+    var id = idYoutube(v.lien);
+    if (!id) { return ""; }
+    return '<li class="video">' +
+      '<div class="video-cadre">' +
+      '<button type="button" class="video-lancer" data-id="' + id + '" data-titre="' + esc(v.titre) +
+      '" aria-label="Lire la vidéo : ' + esc(v.titre) + '">' +
+      '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy">' +
+      '<span class="video-play" aria-hidden="true"></span></button></div>' +
+      '<div class="video-texte"><h3>' + esc(v.titre) + "</h3>" +
+      (v.description ? "<p>" + esc(v.description) + "</p>" : "") +
+      '<a href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">Voir sur YouTube ↗</a></div></li>';
+  }).join("");
+  return cartes ? '<ul class="videos">' + cartes + "</ul>" : "";
+}
+
+function activerVideos() {
+  app.querySelectorAll(".video-lancer").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var cadre = b.parentNode;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.dataset.titre;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      cadre.innerHTML = "";
+      cadre.appendChild(f);
+    });
+  });
+}
+
 function vueUnite(niveau, index, cleActive, seul) {
   var unite = niveau.unites[index];
   var partie = PARTIES.filter(function (p) { return p.cle === cleActive; })[0] || PARTIES[0];
@@ -148,7 +192,10 @@ function vueUnite(niveau, index, cleActive, seul) {
 
   var contenu;
   var docs = docsDe(unite, partie.cle);
-  if (docs.length) {
+  if (partie.cle === "videos") {
+    contenu = listeVideos(unite.videos || []) ||
+      '<div class="vide"><h3>Vidéos à venir</h3><p>Les vidéos de ce panorama seront bientôt disponibles.</p></div>';
+  } else if (docs.length) {
     contenu = listeDocs(docs);
   } else if (id) {
     contenu =
@@ -164,6 +211,7 @@ function vueUnite(niveau, index, cleActive, seul) {
     '<div class="intro"><h2>' + esc(unite.titre) + "</h2>" +
     (unite.sousTitre ? "<p>" + esc(unite.sousTitre) + "</p>" : "") + "</div>" +
     '<nav class="onglets" aria-label="Parties du panorama">' + onglets + "</nav>" + contenu;
+  activerVideos();
 }
 
 function route() {

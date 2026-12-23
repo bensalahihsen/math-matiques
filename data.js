@@ -5,6 +5,15 @@
   Les documents restent dans le dossier documents/ (documents/unite-9/, etc.).
   Les images des boutons se placent dans le dossier images/ :
   images/panorama9.png, images/panorama10.png, etc.
+
+  VIDÉOS YOUTUBE : ajouter à un panorama une liste « videos », dans l'ordre des leçons :
+    videos: [
+      { titre: "9.1 – La réduction d'une expression algébrique",
+        lien: "https://youtu.be/XXXXXXXXXXX",
+        description: "Termes semblables et réduction" },   // description : facultative
+    ]
+  Le lien peut être copié tel quel depuis YouTube. Dans YouTube Studio, la vidéo doit
+  autoriser l'intégration ; « Non répertoriée » convient.
 */
 
 const NIVEAUX = [
@@ -14,7 +23,14 @@ const NIVEAUX = [
     court: "2e année",
     actif: true,
     unites: [
-      { numero: 9,  titre: "Panorama 9",  image: "images/panorama9.png",  sousTitre: "Des tables de valeurs aux représentations graphiques", cours: "", exercices: "" },
+      { numero: 9,  titre: "Panorama 9",  image: "images/panorama9.png",  sousTitre: "Des tables de valeurs aux représentations graphiques", cours: "", exercices: "",
+        videos: [
+          { titre: "La réduction des termes semblables | Méthode facile et rapide (Mathématiques)", lien: "https://youtu.be/VSmhN96f9iw" },
+          { titre: "Expression algébrique : Coefficient, variable, constante et termes | Cours facile", lien: "https://youtu.be/1V9RiQ3n2Uk" },
+          { titre: "Table de valeurs : Variable indépendante et variable dépendante | Cours facile", lien: "https://youtu.be/r1-8m9eH6GI" },
+          { titre: "Passer d'une table de valeurs à un graphique | Méthode étape par étape", lien: "https://youtu.be/vS3UZnh1KJc" },
+          { titre: "Table de valeurs vers le graphique : Tutoriel complet et exemples pas à pas", lien: "https://youtu.be/RUBZnNIspVY" }
+        ] },
       { numero: 10, titre: "Panorama 10", image: "images/panorama10.png", sousTitre: "Des formules d’aire à l’algèbre",                      cours: "", exercices: "" },
       { numero: 11, titre: "Panorama 11", image: "images/panorama11.png", sousTitre: "Des rapports aux figures semblables",                  cours: "", exercices: "" },
       { numero: 12, titre: "Panorama 12", image: "images/panorama12.png", sousTitre: "Des polygones aux polyèdres",                          cours: "", exercices: "" },
