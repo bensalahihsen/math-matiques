@@ -31,7 +31,8 @@ const NIVEAUX = [
           { titre: "Passer d'une table de valeurs à un graphique | Méthode étape par étape", lien: "https://youtu.be/vS3UZnh1KJc" },
           { titre: "Table de valeurs vers le graphique : Tutoriel complet et exemples pas à pas", lien: "https://youtu.be/auZTGcRxnjA" },
           { titre: "Passer d'un graphique à une table de valeurs | Méthode facile (Exemple concret)", lien: "https://youtu.be/RPIhFSaxYes" },
-          { titre: "Trouver la règle d'une suite arithmétique | Méthode facile", lien: "https://youtu.be/fmWpUPC26fE" }
+          { titre: "Trouver la règle d'une suite arithmétique | Méthode facile", lien: "https://youtu.be/fmWpUPC26fE" },
+          { titre: "Règle d'une suite : Les erreurs à éviter absolument ! (Pièges fréquents)", lien: "https://youtu.be/Xdk3uZnTNIc" }
         ] },
       { numero: 10, titre: "Panorama 10", image: "images/panorama10.png", sousTitre: "Des formules d’aire à l’algèbre",                      cours: "", exercices: "" },
       { numero: 11, titre: "Panorama 11", image: "images/panorama11.png", sousTitre: "Des rapports aux figures semblables",                  cours: "", exercices: "" },
