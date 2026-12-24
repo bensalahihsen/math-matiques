@@ -32,7 +32,9 @@ const NIVEAUX = [
           { titre: "Table de valeurs vers le graphique : Tutoriel complet et exemples pas à pas", lien: "https://youtu.be/auZTGcRxnjA" },
           { titre: "Passer d'un graphique à une table de valeurs | Méthode facile (Exemple concret)", lien: "https://youtu.be/RPIhFSaxYes" },
           { titre: "Trouver la règle d'une suite arithmétique | Méthode facile", lien: "https://youtu.be/fmWpUPC26fE" },
-          { titre: "Règle d'une suite : Les erreurs à éviter absolument ! (Pièges fréquents)", lien: "https://youtu.be/Xdk3uZnTNIc" }
+          { titre: "Règle d'une suite : Les erreurs à éviter absolument ! (Pièges fréquents)", lien: "https://youtu.be/Xdk3uZnTNIc" },
+          { titre: "Types de variation : Même sens ou sens contraire ? | Cours facile + Exercices", lien: "https://youtu.be/VKDX8O87-ws" },
+          { titre: "PEMDAS : La priorité des opérations | Méthode infaillible et pièges à éviter", lien: "https://youtu.be/gOfz8nFykec" }
         ] },
       { numero: 10, titre: "Panorama 10", image: "images/panorama10.png", sousTitre: "Des formules d’aire à l’algèbre",                      cours: "", exercices: "" },
       { numero: 11, titre: "Panorama 11", image: "images/panorama11.png", sousTitre: "Des rapports aux figures semblables",                  cours: "", exercices: "" },
