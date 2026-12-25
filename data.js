@@ -34,7 +34,8 @@ const NIVEAUX = [
           { titre: "Trouver la règle d'une suite arithmétique | Méthode facile", lien: "https://youtu.be/fmWpUPC26fE" },
           { titre: "Règle d'une suite : Les erreurs à éviter absolument ! (Pièges fréquents)", lien: "https://youtu.be/Xdk3uZnTNIc" },
           { titre: "Types de variation : Même sens ou sens contraire ? | Cours facile + Exercices", lien: "https://youtu.be/VKDX8O87-ws" },
-          { titre: "PEMDAS : La priorité des opérations | Méthode infaillible et pièges à éviter", lien: "https://youtu.be/gOfz8nFykec" }
+          { titre: "PEMDAS : La priorité des opérations | Méthode infaillible et pièges à éviter", lien: "https://youtu.be/gOfz8nFykec" },
+          { titre: "Règle des signes (Multiplication et Division) | Méthode ultra facile !", lien: "https://youtu.be/xkZkDXuNYyw" }
         ] },
       { numero: 10, titre: "Panorama 10", image: "images/panorama10.png", sousTitre: "Des formules d’aire à l’algèbre",                      cours: "", exercices: "" },
       { numero: 11, titre: "Panorama 11", image: "images/panorama11.png", sousTitre: "Des rapports aux figures semblables",                  cours: "", exercices: "" },
